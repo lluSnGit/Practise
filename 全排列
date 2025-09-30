@@ -1,0 +1,26 @@
+class Solution {
+    public List<List<Integer>> permute(int[] nums) {
+        List<List<Integer>> res = new ArrayList<List<Integer>>();
+        List<Integer> list = new ArrayList<>();
+        int n = nums.length;
+
+        for (int num : nums) {
+            list.add(num);
+        }
+
+        backcall(res, list, 0, n);
+        return res;
+    }
+
+    public void backcall(List<List<Integer>> res, List<Integer> list, int first, int n) {
+        if (first == n) {
+            res.add(new ArrayList<>(list));
+        }
+
+        for (int i = first; i < n; i++) {
+            Collections.swap(list, i, first);
+            backcall(res, list, first + 1, n);
+            Collections.swap(list, i, first);
+        }
+    }
+}
